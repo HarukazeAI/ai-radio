@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>コンドウハルキのAIラジオ #001｜「AIデザインがキモい」炎上、現場のプロはこう見る</title>
+<meta name="description" content="味の素・ガスト・SAメニュー写真…“AIがキモい”炎上ラッシュを、企業のAIクリエイティブ内製化支援の現場から15分で解説。">
+<meta property="og:title" content="コンドウハルキのAIラジオ #001">
+<meta property="og:description" content="「AIデザインがキモい」炎上、現場のプロはこう見る（15分）">
+<style>
+:root{
+  --grad: linear-gradient(120deg,#e91e8c,#8b3ff0 50%,#2b6bf3);
+  --ink:#1a1830; --sub:#6b6880; --bg:#ffffff; --panel:#f7f6fb; --line:#e8e6f2;
+  --accent:#8b3ff0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+/* hero */
+.hero{padding:34px 0 24px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.06}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad)}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--grad);padding:5px 13px;border-radius:999px;margin-bottom:12px}
+h1{font-size:21px;font-weight:900;line-height:1.55;letter-spacing:.01em}
+h1 .num{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{margin-top:10px;font-size:12px;color:var(--sub);font-weight:600;display:flex;gap:14px;flex-wrap:wrap}
+
+/* player */
+.player{margin:18px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+.p-row{display:flex;align-items:center;gap:14px}
+.p-btn{flex:none;width:58px;height:58px;border-radius:50%;border:none;background:var(--grad);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(139,63,240,.35);transition:transform .15s;touch-action:manipulation}
+.p-btn:active{transform:scale(.93)}
+.p-btn svg{width:24px;height:24px;fill:#fff}
+.p-main{flex:1;min-width:0}
+.p-time{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.seek{width:100%;height:28px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.seek::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#8b3ff0 var(--pct,0%),#e4e1f0 var(--pct,0%))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--accent);margin-top:-7px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.p-ctrl{display:flex;justify-content:center;margin-top:8px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 22px;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.mini.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* sections */
+h2{font-size:16px;font-weight:900;margin:30px 0 12px;padding-left:12px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:4px;border-radius:2px;background:var(--grad)}
+
+/* chapters */
+.chap{list-style:none;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chap li{border-bottom:1px solid var(--line)}
+.chap li:last-child{border-bottom:none}
+.chap button{width:100%;display:flex;align-items:flex-start;gap:11px;padding:13px 14px;background:#fff;border:none;text-align:left;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--ink);cursor:pointer;transition:background .15s;touch-action:manipulation}
+.chap button:active{background:var(--panel)}
+.chap .t{flex:none;margin-top:1px;font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:800;color:#fff;background:var(--grad);border-radius:7px;padding:2px 8px}
+.chap li.playing button{background:#f3ecfe}
+
+/* reaction ask */
+.react{margin:26px 0 0;background:#fff7f2;border:1px solid #ffdcc8;border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.85}
+.react-head{font-size:14.5px;font-weight:900;margin-bottom:6px}
+.react strong{background:linear-gradient(transparent 65%,#ffd9a8 65%)}
+
+/* CTA */
+.cta{margin:36px 0 18px;border-radius:20px;padding:30px 22px;text-align:center;color:#fff;background:var(--grad)}
+.cta h3{font-size:19px;font-weight:900;line-height:1.6;margin-bottom:8px}
+.cta p{font-size:13px;opacity:.92;margin-bottom:18px}
+.cta a{display:inline-block;background:#fff;color:#7a2ee0;font-size:14px;font-weight:900;padding:13px 34px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.cta a:active{transform:scale(.98)}
+.cta .sub{display:block;margin-top:12px;font-size:11.5px;opacity:.85}
+
+footer{padding:22px 0 90px;text-align:center;font-size:11px;color:var(--sub)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .3s;z-index:10}
+.bar.show{transform:none}
+.bar .info{flex:1;min-width:0;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a{flex:none;background:var(--grad);color:#fff;font-size:13px;font-weight:900;padding:11px 18px;border-radius:999px;text-decoration:none}
+@media(min-width:600px){h1{font-size:26px}.wrap{max-width:560px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">コンドウハルキのAIラジオ</span>
+    <h1><span class="num">#001</span><br>「AIデザインがキモい」炎上、<br>現場のプロはこう見る</h1>
+    <div class="meta"><span>🎧 15分</span><span>🎙 コンドウハルキ</span><span>📅 2026.08</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="player">
+    <audio id="au" src="audio/ep001.m4a" preload="metadata"></audio>
+    <div class="p-row">
+      <button class="p-btn" id="play" aria-label="再生">
+        <svg id="icPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="icPause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="p-main">
+        <div class="p-time"><span id="cur">0:00</span><span id="dur">–:––</span></div>
+        <input class="seek" id="seek" type="range" min="0" max="1000" value="0">
+      </div>
+    </div>
+    <div class="p-ctrl">
+      <button class="mini" id="spd">スピード 1.0x</button>
+    </div>
+  </div>
+
+  <h2>目次（タップでその場所から再生）</h2>
+  <ol class="chap" id="chapters">
+    <li data-t="0"><button><span class="t">00:00</span>オープニング／「AIがキモい」がトレンドを席巻中</button></li>
+    <li data-t="131"><button><span class="t">02:11</span>味の素「AI加工で文字崩れ」炎上の中身</button></li>
+    <li data-t="206"><button><span class="t">03:26</span>文字崩れはAIあるある。でも対策は全然できる</button></li>
+    <li data-t="259"><button><span class="t">04:19</span>本質はAIか否かじゃなく「審美眼とクオリティチェック」</button></li>
+    <li data-t="345"><button><span class="t">05:45</span>ガスト「ぷっくりシール」375万インプ炎上</button></li>
+    <li data-t="441"><button><span class="t">07:21</span>「AIは著作権が…」への現場の見解</button></li>
+    <li data-t="508"><button><span class="t">08:28</span>1000万インプ。SAの味噌かつ写真は審美眼の最たる例</button></li>
+    <li data-t="600"><button><span class="t">10:00</span>視点①：企業は確実にAIを使い始めている</button></li>
+    <li data-t="648"><button><span class="t">10:48</span>視点②：デザイナーの仕事の正体が明確になった</button></li>
+    <li data-t="774"><button><span class="t">12:54</span>まとめ：「作れる」と「成果が出る」は全くの別物</button></li>
+    <li data-t="827"><button><span class="t">13:47</span>予告：9月後半、どでかい企画をご案内します</button></li>
+  </ol>
+
+  <div class="react">
+    <p class="react-head">🔥 聴き終わったら、ぜひリアクションを</p>
+    <p>このページが届いた<strong>配信メッセージに「🔥」をポチッと</strong>してもらえると、次回作る励みになります。公式LINEで見てくれている方は<strong>スタンプ1個</strong>でOK。感想や質問もあれば、そのまま返信してください。いい質問には次回のラジオで答えます。</p>
+  </div>
+
+  <section class="cta">
+    <h3>続きはオープンチャットで。</h3>
+    <p>AIニュース解説・質問回答、そして9月後半の<br>「どでかい企画」の先行案内はこちらから。</p>
+    <a href="https://line.me/ti/g2/5fX6ojvy91pQOjWH4XavsIEMz7rOOPjTQwL5XQ" target="_blank" rel="noopener">オープンチャットに参加する</a>
+    <span class="sub">参加無料・匿名OK・ワンタップで抜けられます</span>
+  </section>
+
+</main>
+
+<div class="bar" id="bar">
+  <span class="info">🎙 #001「AIデザインがキモい」炎上を現場目線で解説中</span>
+  <a href="https://line.me/ti/g2/5fX6ojvy91pQOjWH4XavsIEMz7rOOPjTQwL5XQ" target="_blank" rel="noopener">オプチャ参加</a>
+</div>
+
+<footer>© Kondo Haruki — AI RADIO</footer>
+
+<script>
+const au=document.getElementById('au'),play=document.getElementById('play'),
+icP=document.getElementById('icPlay'),icPa=document.getElementById('icPause'),
+seek=document.getElementById('seek'),cur=document.getElementById('cur'),dur=document.getElementById('dur'),
+spd=document.getElementById('spd'),bar=document.getElementById('bar'),
+chaps=[...document.querySelectorAll('#chapters li')];
+const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const speeds=[1,1.25,1.5,1.75,2];let si=0;
+au.addEventListener('loadedmetadata',()=>dur.textContent=fmt(au.duration));
+play.onclick=()=>au.paused?au.play():au.pause();
+au.onplay=()=>{icP.style.display='none';icPa.style.display='block'};
+au.onpause=()=>{icP.style.display='block';icPa.style.display='none'};
+au.ontimeupdate=()=>{
+  if(!au.duration)return;
+  const p=au.currentTime/au.duration*1000;
+  seek.value=p;seek.style.setProperty('--pct',(p/10)+'%');
+  cur.textContent=fmt(au.currentTime);
+  let act=null;
+  chaps.forEach(li=>{if(au.currentTime>=+li.dataset.t)act=li;li.classList.remove('playing')});
+  if(act&&!au.paused)act.classList.add('playing');
+};
+seek.oninput=()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration};
+spd.onclick=()=>{si=(si+1)%speeds.length;au.playbackRate=speeds[si];spd.textContent='スピード '+speeds[si].toFixed(2).replace(/0$/,'')+'x';spd.classList.toggle('on',si>0)};
+chaps.forEach(li=>li.querySelector('button').onclick=()=>{au.currentTime=+li.dataset.t;au.play();document.querySelector('.player').scrollIntoView({behavior:'smooth'})});
+au.onended=()=>document.querySelector('.cta').scrollIntoView({behavior:'smooth'});
+window.addEventListener('scroll',()=>{
+  const c=document.querySelector('.cta').getBoundingClientRect();
+  bar.classList.toggle('show',window.scrollY>250&&c.top>window.innerHeight);
+});
+</script>
+</body>
+</html>
